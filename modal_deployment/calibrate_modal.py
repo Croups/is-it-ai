@@ -188,7 +188,11 @@ def run_calibration(
     separation = (mu1 - mu0) / sigma0 if sigma0 > 0 else 0.0
 
     labels = [0] * len(human_scores) + [1] * len(ai_scores)
-    auroc = roc_auc_score(labels, human_scores + ai_scores)
+    try:
+        auroc = roc_auc_score(labels, human_scores + ai_scores)
+    except ValueError:
+        auroc = float("nan")
+        print("Warning: AUROC could not be computed (only one class present in scores).")
 
     result = {
         "model": model_name,

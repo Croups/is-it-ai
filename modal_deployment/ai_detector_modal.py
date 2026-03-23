@@ -36,6 +36,7 @@ MODEL_NAME = "Qwen/Qwen2.5-3B"
 #   "L4"   — $0.000222/sec, 24 GB VRAM
 #   "A10G" — $0.000278/sec, 24 GB VRAM
 #   "A100" — $0.000972/sec, 40 GB VRAM
+#   "H100" — $0.001928/sec, 80 GB VRAM
 GPU_TYPE = "T4"
 
 # How long (seconds) to keep a container warm after the last request.
@@ -156,9 +157,8 @@ class AIDetector:
     _SENTENCE_SPLIT_RE = _re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 
     def _split_sentences(self, text: str) -> List[str]:
-        import re
         text = text.strip()
-        text = re.sub(r"\s+", " ", text)
+        text = self._re.sub(r"\s+", " ", text)
         parts = self._SENTENCE_SPLIT_RE.split(text)
         return [s.strip() for s in parts if s.strip() and len(s.split()) >= MIN_SENTENCE_WORDS]
 
@@ -308,8 +308,6 @@ class AIDetector:
     # ------------------------------------------------------------------
 
     def _detect(self, text: str, include_chunks: bool = True) -> dict:
-        import numpy as np
-
         if not text or not text.strip():
             raise ValueError("text must not be empty")
 

@@ -2,15 +2,16 @@
 chunker.py — Sentence-aware text chunker
 
 Single source of truth for all text splitting and chunking logic used across
-ai_detector.py, calibrate_local.py, and prepare_dataset.py.
+ai_detector.py and prepare_dataset.py.
 
-Modal deployment files inline the same logic (they cannot import from parent dirs).
+Modal deployment files inline equivalent logic because they cannot import
+from the parent directory.
 """
 
 from __future__ import annotations
 
 import re
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import List
 
 

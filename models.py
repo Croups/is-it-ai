@@ -1,7 +1,7 @@
 """
 models.py — Shared Pydantic models for AI detection results
 
-These models are used by ai_detector.py and calibrate_local.py.
+These models are used by ai_detector.py.
 Modal deployment files (modal_deployment/) inline equivalent models
 because they cannot import from the parent directory.
 """

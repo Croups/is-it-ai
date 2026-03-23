@@ -47,8 +47,8 @@ This project uses [uv](https://docs.astral.sh/uv/) for dependency management.
 
 ```bash
 # Clone the repo
-git clone https://github.com/your-org/fast-detectgpt
-cd fast-detectgpt
+git clone https://github.com/Croups/isitai
+cd isitai
 
 # Create a virtual environment and install dependencies
 uv sync
@@ -65,11 +65,7 @@ PyTorch is included in the dependencies. If you need a specific CUDA version, in
 pip install torch --index-url https://download.pytorch.org/whl/cu121
 ```
 
-For Modal deployment, install the optional dependency:
-
-```bash
-uv add --optional modal modal
-```
+Modal is included in the default dependencies and is installed automatically by `uv sync`. No extra step is needed.
 
 ---
 
@@ -215,7 +211,6 @@ Modal lets you run inference on a GPU without managing any infrastructure. The c
 ### 1. Install and authenticate
 
 ```bash
-uv add --optional modal modal
 modal setup
 ```
 

@@ -227,7 +227,11 @@ def main(argv: Optional[List[str]] = None) -> None:
 
     labels = [0] * len(human_scores) + [1] * len(ai_scores)
     combined = human_scores + ai_scores
-    auroc = roc_auc_score(labels, combined)
+    try:
+        auroc = roc_auc_score(labels, combined)
+    except ValueError:
+        auroc = float("nan")
+        print("Warning: AUROC could not be computed (only one class present in scores).")
 
     # ── Print results ────────────────────────────────────────────────────────
     print("\n" + "=" * 60)

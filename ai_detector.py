@@ -358,7 +358,6 @@ def is_ai_generated(text: str, threshold: float = 50.0) -> bool:
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
-    import json
     import sys
 
     if len(sys.argv) < 2:
