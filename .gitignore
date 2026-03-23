@@ -8,3 +8,8 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Dataset and calibration files — user-specific, not part of the repo
+*_dataset.json
+*_dataset_chunked.json
+calibration_results.json

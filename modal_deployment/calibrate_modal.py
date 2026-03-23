@@ -52,7 +52,7 @@ image = (
 volume = modal.Volume.from_name("ai-detector-models", create_if_missing=True)
 CACHE_PATH = "/cache"
 
-app = modal.App("ai-detector-calibrate")
+app = modal.App("isitai-calibrate")
 
 
 # ---------------------------------------------------------------------------

@@ -67,10 +67,10 @@ MIN_SENTENCE_WORDS = 3
 #   sigma1 — AI std discrepancy
 # ---------------------------------------------------------------------------
 CALIBRATION = {
-    "mu0":    0.0,    # Human mean   — replace with your calibration output
-    "sigma0": 1.0,    # Human std    — replace with your calibration output
-    "mu1":    1.0,    # AI mean      — replace with your calibration output
-    "sigma1": 1.0,    # AI std       — replace with your calibration output
+    "mu0":    6.612353515625,
+    "sigma0": 0.6708852296820128,
+    "mu1":    7.2252939453125,
+    "sigma1": 0.5689809564167464,
 }
 
 
@@ -78,7 +78,7 @@ CALIBRATION = {
 # Modal infrastructure
 # =============================================================================
 
-app = modal.App("ai-detector-gpu")
+app = modal.App("isitai")
 
 image = (
     modal.Image.debian_slim(python_version="3.13")
