@@ -18,9 +18,13 @@ It splits text into sentence-aligned chunks, scores each chunk using a language 
 - [Step 3 — Run the local detector](#step-3--run-the-local-detector)
 - [Modal deployment (GPU inference)](#modal-deployment-gpu-inference)
 - [Dataset format reference](#dataset-format-reference)
-- [Best practices](#best-practices)
 - [Calibration explained](#calibration-explained)
 - [Tuning chunker settings](#tuning-chunker-settings)
+- [Best practices](#best-practices)
+- [Limitations](#limitations)
+- [License](#license)
+- [Acknowledgements](#acknowledgements)
+- [Contact](#contact)
 
 ---
 
@@ -222,7 +226,7 @@ Open `modal_deployment/ai_detector_modal.py` and edit the constants at the top:
 
 ```python
 MODEL_NAME       = "Qwen/Qwen2.5-3B"   # HuggingFace model
-GPU_TYPE         = "T4"                  # T4 / L4 / A10G / A100
+GPU_TYPE         = "T4"                  # T4 / L4 / A10G / A100 / H100
 SCALEDOWN_WINDOW = 300                   # seconds to keep container warm
 N_SAMPLES        = 5                     # samples per chunk
 
@@ -438,3 +442,40 @@ The default decision thresholds (`> 70%` → AI, `40–70%` → Mixed, `< 40%` �
 - Raising the AI threshold (e.g. to 80%) reduces false positives at the cost of more missed detections.
 - Lowering it (e.g. to 60%) catches more AI text but flags more human text as suspicious.
 - For high-stakes decisions, always treat "Mixed" as requiring human review rather than automated action.
+
+---
+
+## Limitations
+
+IsItAI is a research-grade tool. Be aware of its constraints before using it in production:
+
+- **Not a ground truth.** No statistical detector is perfect. IsItAI produces a probability, not a verdict. False positives (human text flagged as AI) and false negatives (AI text missed) will occur, especially near the decision boundary.
+- **Calibration drift.** Calibration parameters are tied to a specific model, chunk size, and text domain. If any of these change — new LLM versions, different writing styles, different languages — performance will degrade until you recalibrate.
+- **Short texts are unreliable.** Texts shorter than ~100 words produce very few chunks, which increases variance and makes the aggregated score unstable. Treat results on short inputs with extra caution.
+- **Adversarial text.** A writer who is aware of how log-probability detectors work can paraphrase or lightly edit AI-generated text to lower its discrepancy score. IsItAI is not robust against deliberate evasion.
+- **Language.** The detector's performance depends on how well the scoring model handles the input language. It works best on English text; results on other languages will vary with the model's multilingual capability.
+- **Not a replacement for human judgment.** Automated AI detection should be one signal among many, not a sole basis for decisions with real consequences (academic integrity cases, hiring, content moderation, etc.).
+
+---
+
+## License
+
+MIT — free to use, modify, and distribute for any purpose. See [LICENSE](LICENSE).
+
+---
+
+## Acknowledgements
+
+IsItAI is built on the **Fast-DetectGPT** algorithm introduced in:
+
+> Bao, G., Zhao, Y., Teng, Z., Yang, L., & Zhang, Y. (2023).  
+> *Fast-DetectGPT: Efficient Zero-Shot Detection of Machine-Generated Text via Conditional Probability Curvature.*  
+> [arXiv:2310.05130](https://arxiv.org/abs/2310.05130)
+
+The original implementation of fast-detectgpt is available at [github.com/baoguangsheng/fast-detect-gpt](https://github.com/baoguangsheng/fast-detect-gpt).
+
+---
+
+## Contact
+
+Built by [Enes Koşar](https://www.linkedin.com/in/enes-koşar). Feel free to reach out for questions, feedback, or collaboration.
