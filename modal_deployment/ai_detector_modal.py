@@ -157,8 +157,9 @@ class AIDetector:
     _SENTENCE_SPLIT_RE = _re.compile(r"(?<=[.!?])\s+(?=[A-Z])")
 
     def _split_sentences(self, text: str) -> List[str]:
+        import re
         text = text.strip()
-        text = self._re.sub(r"\s+", " ", text)
+        text = re.sub(r"\s+", " ", text)
         parts = self._SENTENCE_SPLIT_RE.split(text)
         return [s.strip() for s in parts if s.strip() and len(s.split()) >= MIN_SENTENCE_WORDS]
 
