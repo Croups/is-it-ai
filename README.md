@@ -18,6 +18,7 @@ It splits text into sentence-aligned chunks, scores each chunk using a language 
 - [Step 3 — Run the local detector](#step-3--run-the-local-detector)
 - [Modal deployment (GPU inference)](#modal-deployment-gpu-inference)
 - [Dataset format reference](#dataset-format-reference)
+- [Samples](#samples)
 - [Calibration explained](#calibration-explained)
 - [Tuning chunker settings](#tuning-chunker-settings)
 - [Best practices](#best-practices)
@@ -38,6 +39,10 @@ isitai/
 ├── prepare_dataset.py          # CLI — chunk a raw JSON dataset
 ├── ai_detector.py              # local CPU/GPU inference
 ├── calibrate_local.py          # calibration — local machine
+├── samples/                    # example JSON files (see [Samples](#samples))
+│   ├── sample_dataset.json
+│   ├── sample_dataset_chunked.json
+│   └── sample_calibration_results.json
 └── modal_deployment/
     ├── ai_detector_modal.py    # Modal GPU inference endpoint
     └── calibrate_modal.py      # calibration — Modal GPU
@@ -330,6 +335,20 @@ Both `prepare_dataset.py` and the calibration scripts expect this format:
 - `source` — optional metadata, preserved in the chunked output
 
 **Recommended dataset size:** at least 100 texts per class for calibration. More is better — 500+ per class gives a reliable Gaussian fit and stable AUROC.
+
+---
+
+## Samples
+
+The `samples/` directory contains example files you can copy or inspect:
+
+| File | Purpose |
+|------|---------|
+| `sample_dataset.json` | Raw dataset in the [expected format](#dataset-format-reference) (`human_texts` / `ai_texts`). Use as `prepare_dataset.py --input`. |
+| `sample_dataset_chunked.json` | Chunked output of `prepare_dataset.py` — same shape as `calibrate_local.py` / `calibrate_modal.py` `--dataset`. |
+| `sample_calibration_results.json` | Example output of `calibrate_local.py` (or Modal calibration): calibration parameters plus per-text scores. |
+
+These are for documentation and local testing only; replace them with your own data for real calibration.
 
 ---
 
